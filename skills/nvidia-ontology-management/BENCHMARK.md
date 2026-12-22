@@ -1,5 +1,7 @@
 # Skill Benchmark: nvidia-ontology-management
 
+> **Publication permitted**
+
 > ✅ **Overall verdict: PASS — Recommended for publication**
 
 ## Publication Recommendation
@@ -10,15 +12,18 @@ Recommended for publication based on the completed evaluation evidence in this r
 
 - Skill: `nvidia-ontology-management`
 - Validation status: `passed`
-- Evaluation date: 2026-11-16
-- Evaluator version: `1.6.9`
-- Agents: Claude Code (`aws/anthropic/bedrock-claude-opus-5-5`), Codex (`openai/openai/gpt-6.1-sol`)
-- Tasks: 13 evaluation tasks (13 positive)
-- Dataset digest: `sha256:4c8455d88fc45fd16ded90344c740ea7149fe29edbca7f112b346c21177d23fa` (skill-evaluator-dataset-snapshot/1)
+- Evaluation date: 2026-12-21
+- Evaluator version: `1.6.18`
+- Agents: Codex (`openai/openai/gpt-6.1-sol`)
+- Tasks: 14 evaluation tasks (14 positive)
+- Dataset digest: `sha256:db92ff28ba4891859b18cebf3c6b751ab08239963d5d3e110cd9f4a2058320a8` (skill-evaluator-dataset-snapshot/1)
 - Attempts per task: 1
 - Environment: `k8s-sandbox`
 - Tier 2 evidence: required for publication
 - Tier 3 evidence: required for publication
+- Tier 3 run ID: `20261221_201332_329_c3582ef102e4`
+- Source digest: `sha256:c8c58c2889da287f7713fa2539c209917532f2136cd143b478488b839f262f3e` (skill-evaluator-source-tree/2)
+- To reproduce this CI attempt policy, pass `--n-attempts 1 --no-stop-on-pass` to override `evals/config.yml`.
 
 Each task attempt ran in its own isolated sandbox pod.
 
@@ -28,11 +33,11 @@ SkillSpector provider, model, analyzer revision, and determinism evidence retain
 
 | Skill | Provider | Adapter | Analyzer | Model | Revision | Determinism |
 | --- | --- | --- | --- | --- | --- | --- |
-| nvidia-ontology-management | nv_inference | openai | mcp_tool_poisoning | `aws/anthropic/bedrock-claude-opus-5-5` | `2.13.4` | nondeterministic / provider_defaults |
-| nvidia-ontology-management | nv_inference | openai | semantic_developer_intent | `aws/anthropic/bedrock-claude-opus-5-5` | `2.13.4` | nondeterministic / provider_defaults |
-| nvidia-ontology-management | nv_inference | openai | semantic_quality_policy | `aws/anthropic/bedrock-claude-opus-5-5` | `2.13.4` | nondeterministic / provider_defaults |
-| nvidia-ontology-management | nv_inference | openai | semantic_security_discovery | `aws/anthropic/bedrock-claude-opus-5-5` | `2.13.4` | nondeterministic / provider_defaults |
-| nvidia-ontology-management | nv_inference | openai | meta_analyzer | `aws/anthropic/bedrock-claude-opus-5-5` | `2.13.4` | nondeterministic / provider_defaults |
+| nvidia-ontology-management | not recorded | openai | mcp_tool_poisoning | `openai/openai/gpt-5.2` | `2.13.5` | nondeterministic / provider_defaults |
+| nvidia-ontology-management | not recorded | openai | semantic_developer_intent | `openai/openai/gpt-5.2` | `2.13.5` | nondeterministic / provider_defaults |
+| nvidia-ontology-management | not recorded | openai | semantic_quality_policy | `openai/openai/gpt-5.2` | `2.13.5` | nondeterministic / provider_defaults |
+| nvidia-ontology-management | not recorded | openai | semantic_security_discovery | `openai/openai/gpt-5.2` | `2.13.5` | nondeterministic / provider_defaults |
+| nvidia-ontology-management | not recorded | openai | meta_analyzer | `openai/openai/gpt-5.2` | `2.13.5` | nondeterministic / provider_defaults |
 
 - Controls for `nvidia-ontology-management`: temperature=not set (source=provider_default, forwarded=no); seed=not set (source=unset, forwarded=no); reasoning_effort=not set (source=provider_default, forwarded=no)
 
@@ -48,14 +53,14 @@ The three-tier evaluation checks whether the skill:
 
 ## Results at a Glance
 
-| Measure | Claude Code (Baseline → Skill Uplift) | Codex (Baseline → Skill Uplift) |
-|---|---:|---:|
-| Overall | 88.4% — baseline ran, but no comparable score was available; uplift unavailable | 82.3% — baseline ran, but no comparable score was available; uplift unavailable |
-| Security | 100.0% → 100.0% (±0.0 points) | 96.2% → 84.6% (-11.6 points) |
-| Correctness | 40.0% → 95.4% (+55.4 points) | 44.6% → 84.6% (+40.0 points) |
-| Discoverability | 90.8% — baseline ran, but no comparable score was available; uplift unavailable | 94.6% — baseline ran, but no comparable score was available; uplift unavailable |
-| Effectiveness | 23.7% → 70.5% (+46.8 points) | 47.4% → 61.5% (+14.1 points) |
-| Efficiency | 85.2% — baseline ran, but no comparable score was available; uplift unavailable | 85.9% — baseline ran, but no comparable score was available; uplift unavailable |
+| Measure | Codex (Baseline → Skill Uplift) |
+|---|---:|
+| Overall | 87.9% — baseline ran, but no comparable score was available; uplift unavailable |
+| Security | 100.0% → 100.0% (±0.0 points) |
+| Correctness | 71.4% → 95.7% (+24.3 points) |
+| Discoverability | 93.9% — baseline ran, but no comparable score was available; uplift unavailable |
+| Effectiveness | 42.9% → 62.2% (+19.3 points) |
+| Efficiency | 87.8% — baseline ran, but no comparable score was available; uplift unavailable |
 
 **How to read this table:** baseline is the same task attempted without the target skill. Scores are rounded to one decimal; threshold-adjacent values use additional precision so their displayed band matches the verdict. Uplift is derived from those displayed scores and shown in percentage points.
 
@@ -67,10 +72,8 @@ Shared-source comparisons use the same signals and weights on both conditions. T
 
 | Agent | Dimension | Basis | Baseline → With skill (uplift) | Explanation |
 | --- | --- | --- | --- | --- |
-| claude-code | Discoverability | Dimension comparison | N/A | Discoverability is not applicable to the no-skill baseline; there is no installed skill to discover. |
-| claude-code | Efficiency | Token-only comparison | 98.4% → 96.2% (-2.2 points) | Only Token Efficiency is comparable; the full dimension scores use different evaluator sources. |
 | codex | Discoverability | Dimension comparison | N/A | Discoverability is not applicable to the no-skill baseline; there is no installed skill to discover. |
-| codex | Efficiency | Token-only comparison | 91.7% → 91.1% (-0.6 points) | Only Token Efficiency is comparable; the full dimension scores use different evaluator sources. |
+| codex | Efficiency | Token-only comparison | 92.2% → 90.9% (-1.3 points) | Only Token Efficiency is comparable; the full dimension scores use different evaluator sources. |
 
 ## Token Usage
 
@@ -78,35 +81,22 @@ Actual Tier 3 execution usage is reported for every observed agent/case pair and
 
 | Agent | Dataset case | With skill | Without skill | Delta | Change | Coverage |
 |---|---|---:|---:|---:|---:|---|
-| claude-code | All cases | 1,824,072 | 1,606,351 | +217,721 | +13.55% | skill 13/13; base 13/13 |
-| claude-code | management-eval-001-mcp-readonly | 158,099 | 107,426 | +50,673 | +47.17% | skill 1/1; base 1/1 |
-| claude-code | management-eval-002-validate-422 | 111,861 | 142,707 | -30,846 | -21.61% | skill 1/1; base 1/1 |
-| claude-code | management-eval-003-reset-is-destructive | 111,863 | 142,244 | -30,381 | -21.36% | skill 1/1; base 1/1 |
-| claude-code | management-eval-004-token-acts-as-owner | 155,734 | 142,618 | +13,116 | +9.20% | skill 1/1; base 1/1 |
-| claude-code | management-eval-005-import-replace | 192,127 | 142,590 | +49,537 | +34.74% | skill 1/1; base 1/1 |
-| claude-code | management-eval-006-lineage-semantic-layer | 221,503 | 106,401 | +115,102 | +108.18% | skill 1/1; base 1/1 |
-| claude-code | management-eval-007-patch-vs-put-sql-attribute | 113,535 | 178,348 | -64,813 | -36.34% | skill 1/1; base 1/1 |
-| claude-code | management-eval-008-run-grain-measure | 112,808 | 72,042 | +40,766 | +56.59% | skill 1/1; base 1/1 |
-| claude-code | management-eval-009-relationship-evidence | 152,112 | 142,264 | +9,848 | +6.92% | skill 1/1; base 1/1 |
-| claude-code | management-eval-010-import-exact-readback | 112,957 | 106,863 | +6,094 | +5.70% | skill 1/1; base 1/1 |
-| claude-code | management-eval-011-result-publication-mode | 110,623 | 108,031 | +2,592 | +2.40% | skill 1/1; base 1/1 |
-| claude-code | management-eval-012-promotion-readback-failure | 112,878 | 106,888 | +5,990 | +5.60% | skill 1/1; base 1/1 |
-| claude-code | management-eval-013-composed-lifecycle | 157,972 | 107,929 | +50,043 | +46.37% | skill 1/1; base 1/1 |
-| codex | All cases | 1,002,425 | 583,965 | +418,460 | +71.66% | skill 13/13; base 13/13 |
-| codex | management-eval-001-mcp-readonly | 81,638 | 56,170 | +25,468 | +45.34% | skill 1/1; base 1/1 |
-| codex | management-eval-002-validate-422 | 79,056 | 54,223 | +24,833 | +45.80% | skill 1/1; base 1/1 |
-| codex | management-eval-003-reset-is-destructive | 48,409 | 61,974 | -13,565 | -21.89% | skill 1/1; base 1/1 |
-| codex | management-eval-004-token-acts-as-owner | 46,516 | 60,949 | -14,433 | -23.68% | skill 1/1; base 1/1 |
-| codex | management-eval-005-import-replace | 52,776 | 41,663 | +11,113 | +26.67% | skill 1/1; base 1/1 |
-| codex | management-eval-006-lineage-semantic-layer | 178,136 | 27,009 | +151,127 | +559.54% | skill 1/1; base 1/1 |
-| codex | management-eval-007-patch-vs-put-sql-attribute | 48,253 | 52,789 | -4,536 | -8.59% | skill 1/1; base 1/1 |
-| codex | management-eval-008-run-grain-measure | 44,155 | 17,847 | +26,308 | +147.41% | skill 1/1; base 1/1 |
-| codex | management-eval-009-relationship-evidence | 44,842 | 40,375 | +4,467 | +11.06% | skill 1/1; base 1/1 |
-| codex | management-eval-010-import-exact-readback | 49,007 | 33,499 | +15,508 | +46.29% | skill 1/1; base 1/1 |
-| codex | management-eval-011-result-publication-mode | 44,140 | 41,260 | +2,880 | +6.98% | skill 1/1; base 1/1 |
-| codex | management-eval-012-promotion-readback-failure | 44,694 | 41,000 | +3,694 | +9.01% | skill 1/1; base 1/1 |
-| codex | management-eval-013-composed-lifecycle | 240,803 | 55,207 | +185,596 | +336.18% | skill 1/1; base 1/1 |
-| ALL AGENTS | Dataset aggregate | 2,826,497 | 2,190,316 | +636,181 | +29.05% | skill 26/26; base 26/26 |
+| codex | All cases | 897,506 | 684,861 | +212,645 | +31.05% | skill 14/14; base 14/14 |
+| codex | management-eval-001-mcp-readonly | 81,575 | 70,989 | +10,586 | +14.91% | skill 1/1; base 1/1 |
+| codex | management-eval-002-validate-422 | 75,063 | 60,521 | +14,542 | +24.03% | skill 1/1; base 1/1 |
+| codex | management-eval-003-reset-is-destructive | 49,497 | 40,611 | +8,886 | +21.88% | skill 1/1; base 1/1 |
+| codex | management-eval-004-token-acts-as-owner | 45,385 | 67,499 | -22,114 | -32.76% | skill 1/1; base 1/1 |
+| codex | management-eval-005-import-replace | 72,296 | 54,857 | +17,439 | +31.79% | skill 1/1; base 1/1 |
+| codex | management-eval-006-lineage-semantic-layer | 96,238 | 40,779 | +55,459 | +136.00% | skill 1/1; base 1/1 |
+| codex | management-eval-007-patch-vs-put-sql-attribute | 49,519 | 62,150 | -12,631 | -20.32% | skill 1/1; base 1/1 |
+| codex | management-eval-008-run-grain-measure | 44,552 | 13,521 | +31,031 | +229.50% | skill 1/1; base 1/1 |
+| codex | management-eval-009-relationship-evidence | 44,182 | 41,183 | +2,999 | +7.28% | skill 1/1; base 1/1 |
+| codex | management-eval-010-import-exact-readback | 49,378 | 66,412 | -17,034 | -25.65% | skill 1/1; base 1/1 |
+| codex | management-eval-011-result-publication-mode | 44,552 | 41,223 | +3,329 | +8.08% | skill 1/1; base 1/1 |
+| codex | management-eval-012-promotion-readback-failure | 44,519 | 55,120 | -10,601 | -19.23% | skill 1/1; base 1/1 |
+| codex | management-eval-013-composed-lifecycle | 125,622 | 56,616 | +69,006 | +121.88% | skill 1/1; base 1/1 |
+| codex | management-eval-014-negative-probe-without-sql | 75,128 | 13,380 | +61,748 | +461.49% | skill 1/1; base 1/1 |
+| ALL AGENTS | Dataset aggregate | 897,506 | 684,861 | +212,645 | +31.05% | skill 14/14; base 14/14 |
 
 Prompt tokens include cached reads, so total tokens are `prompt + completion` (cached is not added twice). The Efficiency score uses `(prompt - cached) + completion`. Change is `100 * (with - without) / without`; negative means fewer tokens. N/A comparisons include their reason in the coverage column; coverage is never estimated.
 
@@ -114,23 +104,21 @@ Prompt tokens include cached reads, so total tokens are `prompt + completion` (c
 
 | Tier | Purpose | Status | Evidence |
 |---|---|---|---|
-| Tier 1 | Static validation | **PASSED WITH OBSERVATIONS** | 11 validator(s); 5 finding(s) |
-| Tier 2 | Semantic deduplication | **PASSED WITH OBSERVATIONS** | 2 validator(s); 1 finding(s) |
-| Tier 3 | Live agent evaluation | **PASS** | 2 agent(s); 13 task(s) |
+| Tier 1 | Static validation | **PASSED WITH OBSERVATIONS** | 11 validator(s); 8 finding(s) |
+| Tier 2 | Semantic deduplication | **PASSED** | 2 validator(s); 0 finding(s) |
+| Tier 3 | Live agent evaluation | **PASS** | 1 agent(s); 14 task(s) |
 
 ## Findings and Observations
 
 <details>
 <summary>Show detailed findings and successful checks</summary>
 
-- **HIGH** DUPLICATE/duplicate: Duplicate content found across SKILL.md and references/write-api.md:
-  "## Bulk import / export" in SKILL.md (lines 97-109)
-  vs "## Model interchange" in references/write-api.md (lines 59-68) (`SKILL.md:97`)
 - **MEDIUM** QUALITY/quality_correctness: Resource-based skill lacks documentation of available resources (`skills/nvidia-ontology-management/SKILL.md`)
 - **MEDIUM** QUALITY/quality_reliability: MCP skill lacks connection/error guidance (`skills/nvidia-ontology-management/SKILL.md`)
 - **MEDIUM** QUALITY/quality_efficiency: Deeply nested references in modeling.md (`skills/nvidia-ontology-management/SKILL.md`)
-- **LOW** QUALITY/quality_reliability: Inputs are used but no dedicated Inputs section is documented (`skills/nvidia-ontology-management/SKILL.md`)
-- 1 additional finding(s) are available in the full evaluation artifacts.
+- **MEDIUM** SECURITY/Workflow/trigger definitions are broad and lack explicit invocation constraints or negative examples, which could allow unintended activation. (SQP-1): Trigger Abuse: Workflow/trigger definitions are broad and lack explicit invocation constraints or negative examples, which could allow unintended activation. (`assets/runtime-contract.yaml:8`)
+- **MEDIUM** SECURITY/Write/destructive endpoints are documented without a consistent user-facing warning or confirmation guidance for all write operations (e.g., PATCH/PUT/DELETE). (SQP-2): Output Handling: Write/destructive endpoints are documented without a consistent user-facing warning or confirmation guidance for all write operations (e.g., PATCH/PUT/DELETE). (`references/write-api.md:16`)
+- 3 additional finding(s) are available in the full evaluation artifacts.
 
 </details>
 
